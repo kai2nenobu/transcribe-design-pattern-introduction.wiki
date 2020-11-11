@@ -20,4 +20,32 @@
 
 ## 一般的構造
 
+```plantuml
+@startuml
+interface Aggregate {
+    iterator()
+}
+
+class ConcreteAggregate {
+    iterator()
+}
+
+interface Iterator {
+    hasNext()
+    next()
+}
+
+class ConcreteIterator {
+    hasNext()
+    next()
+}
+
+Aggregate -right-> Iterator : Creates
+Aggregate <|.. ConcreteAggregate
+Iterator <|.. ConcreteIterator
+ConcreteAggregate <-o ConcreteIterator
+@enduml
+```
+
+
 # 考察
